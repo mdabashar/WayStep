@@ -82,16 +82,6 @@ actions['mcp-info'] = () => {
           <h3>Add Waystep in your AI app</h3>
           <p>A laptop or desktop browser is easiest for this setup. Choose your app below.</p>
           <details class="connect-help">
-            <summary>ChatGPT setup</summary>
-            <ol>
-              <li>Open ChatGPT’s <strong>Plugins</strong> page. Select <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
-              <li>Name it <strong>Waystep</strong>. Paste the copied link into the <strong>Connection</strong> URL field.</li>
-              <li>If asked for authentication, choose <strong>No authentication</strong>. Review ChatGPT’s notice, create the plugin, then select Waystep in your chat using <strong>@</strong>.</li>
-            </ol>
-            <p class="form-help">Some accounts use <strong>Settings → Apps → Create</strong>. Available options depend on your account and workspace permissions.</p>
-            <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener noreferrer">Open ChatGPT’s setup guide ↗</a>
-          </details>
-          <details class="connect-help">
             <summary>Claude setup</summary>
             <ol>
               <li>Open Claude’s <strong>Customize → Connectors</strong>. Choose <strong>+ Add → Add custom connector</strong>.</li>
@@ -100,6 +90,16 @@ actions['mcp-info'] = () => {
             </ol>
             <p class="form-help">A work or school account may require an administrator to add the connection.</p>
             <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener noreferrer">Open Claude’s setup guide ↗</a>
+          </details>
+          <details class="connect-help">
+            <summary>ChatGPT setup</summary>
+            <ol>
+              <li>Open ChatGPT’s <strong>Plugins</strong> page. Select <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
+              <li>Name it <strong>Waystep</strong>. Paste the copied link into the <strong>Connection</strong> URL field.</li>
+              <li>If asked for authentication, choose <strong>No authentication</strong>. Review ChatGPT’s notice, create the plugin, then select Waystep in your chat using <strong>@</strong>.</li>
+            </ol>
+            <p class="form-help">Some accounts use <strong>Settings → Apps → Create</strong>. Available options depend on your account and workspace permissions.</p>
+            <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener noreferrer">Open ChatGPT’s setup guide ↗</a>
           </details>
           <details class="connect-help">
             <summary>Another app, or can’t find these options?</summary>
