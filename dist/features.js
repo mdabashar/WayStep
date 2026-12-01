@@ -66,14 +66,59 @@ actions['cloud-logout'] = async () => {
 };
 
 actions['mcp-info'] = () => {
-  showDialog('Connect an AI app', `<div class="help-content">
+  showDialog('Connect an AI app', `<div class="help-content connect-guide">
     ${config.mcpUrl ? `
-      <p>Copy this URL into an AI app that supports custom remote MCP servers. Once connected, ask it to <strong>send your trip draft to Waystep</strong>.</p>
-      <label class="field">MCP server URL<input id="mcp-server-url" value="${esc(config.mcpUrl)}" readonly></label>
-      <button class="btn primary" data-action="mcp-copy-url">Copy server URL</button>
-      <p>In your AI chat, look for the link labelled <strong>Review your draft in Waystep</strong>. Open it to preview the itinerary. When you are ready to save it, select the <strong>Add steps to Waystep</strong> button. It shows how many steps you are adding.</p>
-      <p>The link contains your itinerary. Anyone with the link can read it, so keep it private if it includes personal details.</p>
-    ` : '<p>The MCP server URL has not been configured. You can still use <strong>Plan with AI</strong> to import an itinerary manually.</p>'}
+      <p class="connect-intro">Set this up once in your AI app. Then you can send a trip to Waystep and review it before saving.</p>
+      <ol class="connect-steps">
+        <li>
+          <h3>Copy Waystep’s connection link</h3>
+          <button class="btn primary" data-action="mcp-copy-url">Copy connection link</button>
+          <details class="connect-help">
+            <summary>Show the link</summary>
+            <label class="field">Connection link<input id="mcp-server-url" value="${esc(config.mcpUrl)}" readonly></label>
+          </details>
+        </li>
+        <li>
+          <h3>Add Waystep in your AI app</h3>
+          <p>A laptop or desktop browser is easiest for this setup. Choose your app below.</p>
+          <details class="connect-help">
+            <summary>ChatGPT setup</summary>
+            <ol>
+              <li>Open ChatGPT’s <strong>Plugins</strong> page. Select <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
+              <li>Name it <strong>Waystep</strong>. Paste the copied link into the <strong>Connection</strong> URL field.</li>
+              <li>If asked for authentication, choose <strong>No authentication</strong>. Review ChatGPT’s notice, create the plugin, then select Waystep in your chat using <strong>@</strong>.</li>
+            </ol>
+            <p class="form-help">Some accounts use <strong>Settings → Apps → Create</strong>. Available options depend on your account and workspace permissions.</p>
+            <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener noreferrer">Open ChatGPT’s setup guide ↗</a>
+          </details>
+          <details class="connect-help">
+            <summary>Claude setup</summary>
+            <ol>
+              <li>Open Claude’s <strong>Customize → Connectors</strong>. Choose <strong>+ Add → Add custom connector</strong>.</li>
+              <li>Name it <strong>Waystep</strong>. Paste the copied link into the server URL field, then continue. If asked, choose <strong>No sign in</strong>.</li>
+              <li>Finish adding it. In your chat, open <strong>+ → Connectors</strong> and enable Waystep.</li>
+            </ol>
+            <p class="form-help">A work or school account may require an administrator to add the connection.</p>
+            <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener noreferrer">Open Claude’s setup guide ↗</a>
+          </details>
+          <details class="connect-help">
+            <summary>Another app, or can’t find these options?</summary>
+            <p>Your AI app needs to support custom remote MCP connections. Look for an option to add a connection in its settings and paste the link into the server URL field.</p>
+            <p>If your account has no connection option, use <strong>Import an existing plan</strong> under <strong>Plan with AI</strong>.</p>
+          </details>
+        </li>
+        <li>
+          <h3>Ask your AI to send the trip</h3>
+          <p>Plan your journey in the connected AI chat. When the itinerary is ready, ask:</p>
+          <blockquote>Send my trip draft to Waystep.</blockquote>
+        </li>
+        <li>
+          <h3>Review and save in Waystep</h3>
+          <p>Your AI replies with a <strong>Review your draft in Waystep</strong> link. Open it, check the details, then select <strong>Add steps to Waystep</strong>.</p>
+          <p class="form-help">Keep the review link private. Anyone with it can read the itinerary.</p>
+        </li>
+      </ol>
+    ` : '<p>The connection is not available yet. Use <strong>Import an existing plan</strong> under <strong>Plan with AI</strong> to bring in your itinerary.</p>'}
     <button class="text-btn" data-action="ai-options">← Back to Plan with AI</button>
     ${pendingDraft ? '<button class="btn primary" data-action="mcp-review">Review received draft</button>' : ''}
   </div>`, null);
@@ -82,13 +127,19 @@ actions['mcp-info'] = () => {
 actions['mcp-copy-url'] = async () => {
   if (!config.mcpUrl) return;
   try {
-    await navigator.clipboard.writeText(config.mcpUrl);
-    toast('Server URL copied');
+    await Promise.race([
+      navigator.clipboard.writeText(config.mcpUrl),
+      new Promise((_, reject) => setTimeout(() => reject(Error('Clipboard unavailable')), 1500))
+    ]);
+    toast('Link copied. Next, add Waystep in your AI app.');
   } catch {
     const field = editor.querySelector('#mcp-server-url');
-    field?.focus();
-    field?.select();
-    toast('Copy the server URL from the field.');
+    if (field) {
+      field.closest('details').open = true;
+      field.focus();
+      field.select();
+    }
+    toast('Select and copy the connection link shown here.');
   }
 };
 
